@@ -33,7 +33,7 @@
 
                 <div class="col-md-6">
 
-                    <button type="submit" class="btn btn-primary btn-sm py-1 px-2">
+                    <button type="submit" class="btn btn-primary btn-sm py-1 px-2" {{ $projects->count() ? '' : 'disabled' }}>
                         Apply Filter
                     </button>
 

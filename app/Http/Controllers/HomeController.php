@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\Task;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index() : \Illuminate\View\View
+    public function index(): View
     {
         $projects = Project::get(['id', 'name', 'description']);
 

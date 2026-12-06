@@ -13,12 +13,12 @@ class ProjectSeeder extends Seeder
     public function run(): void
     {
         Project::create([
-            'title' => 'Project 1',
+            'name' => 'Project 1',
             'description' => 'Description for Project 1',
         ]);
 
         Project::create([
-            'title' => 'Project 2',
+            'name' => 'Project 2',
             'description' => 'Description for Project 2',
         ]);
     }

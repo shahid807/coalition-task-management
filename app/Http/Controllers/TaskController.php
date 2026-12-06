@@ -11,16 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class TaskController extends Controller
 {
-    public function index()
-    {
-        abort(404);
-    }
-
-    public function create()
-    {
-        abort(404);
-    }
-
     public function store(TaskFormRequest $request): RedirectResponse
     {
         $validated = $request->validated();
@@ -30,24 +20,15 @@ class TaskController extends Controller
         return redirect()->back()->with('success', 'Task created successfully.');
     }
 
-    public function show(Task $task)
+    public function update(TaskFormRequest $request, Task $task): RedirectResponse
     {
-        abort(404);
-    }
-
-    public function edit(Task $task)
-    {
-        abort(404);
-    }
-
-    public function update(Request $request, Task $task) : RedirectResponse
-    {
-        $task->update($request->only(['project_id', 'title', 'priority']));
+        $validated = $request->validated();
+        $task->update($validated);
 
         return redirect()->back()->with('success', 'Task updated successfully.');
     }
 
-    public function destroy(Task $task) : RedirectResponse
+    public function destroy(Task $task): RedirectResponse
     {
         $task->delete();
 

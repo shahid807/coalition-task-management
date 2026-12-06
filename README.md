@@ -1,58 +1,112 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Coalition Technologies Task Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple task management web application built with Laravel. Tasks can be created, edited, deleted and reordered with drag and drop. Tasks belong to projects and can be filtered by project.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Create a task (title, priority, project; timestamps are saved automatically)
+- Edit a task
+- Delete a task
+- Reorder tasks with drag and drop. Priorities are renumbered automatically: the top row becomes priority 1, the next priority 2, and so on
+- Create projects and assign tasks to them
+- Filter the task list by project using the project dropdown
+- Data is stored in MySQL
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3 or higher
+- Composer
+- Laravel 11 or higher (installed automatically by Composer)
+- MySQL database (SQLite can also be used, but you will have to change `DB_CONNECTION` in the `.env` file)
+- The front end uses Bootstrap and SortableJS from a CDN, so no Node.js or asset build step is needed. An internet connection is required in the browser.
 
-## Learning Laravel
+## Local Setup
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. Install dependencies:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. Create the environment file and generate the application key:
 
-## Contributing
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Create an empty MySQL database (for example `coalition_task_management`) and set your credentials in `.env`:
 
-## Code of Conduct
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=coalition_task_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Run the migrations:
 
-## Security Vulnerabilities
+```bash
+php artisan migrate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. (Optional) Add two sample projects:
 
-## License
+```bash
+php artisan db:seed --class=ProjectSeeder
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. Start the application:
+
+```bash
+php artisan serve
+```
+
+If you use Laravel Herd, you do not need `php artisan serve`. Open `http://YOUR-PROJECT-NAME.test` in your browser.
+
+## Deployment
+
+1. Upload or clone the project to the server and install production dependencies:
+
+```bash
+composer install --no-dev --optimize-autoloader
+```
+
+2. Create the `.env` file from `.env.example` and set:
+
+```
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://your-domain.com
+```
+
+Also set the production database credentials.
+
+3. Generate the application key and run the migrations:
+
+```bash
+php artisan key:generate
+php artisan migrate --force
+```
+
+4. Point the web server's document root to the `public/` folder.
+
+## How Priority Works
+
+- Priority is entered when a task is created or edited.
+- When tasks are dragged to a new position, the order of the visible rows is saved and priorities are rewritten as 1, 2, 3, ... from top to bottom.
+- When a project filter is active, only the tasks of that project are renumbered.
+- Tasks are always listed by priority (lowest number first).
+
+## Project Structure (main files)
+
+- `app/Http/Controllers/HomeController.php` - task list and project filter
+- `app/Http/Controllers/TaskController.php` - create, update, delete, reorder
+- `app/Http/Controllers/ProjectController.php` - create project
+- `app/Http/Requests/` - form validation (`TaskFormRequest`, `ProjectStoreRequest`)
+- `app/Models/` - `Task` and `Project` models (a project has many tasks)
+- `database/migrations/` - `projects` and `tasks` tables
+- `resources/views/welcome.blade.php` and `resources/views/tasks/partials/` - views
+- `public/js/task/task-sortable.js` - drag and drop and reorder

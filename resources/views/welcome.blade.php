@@ -208,9 +208,11 @@
                     @forelse ($tasks as $task)
                     <tr data-id="{{ $task->id }}">
                       <td>
+                       @if($tasks->count() > 1)
                         <span class="drag-handle me-2">
                           ⠿
                         </span>
+                       @endif
 
                         {{ $loop->iteration }}
                       </td>
