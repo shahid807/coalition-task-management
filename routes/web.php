@@ -11,4 +11,4 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::resource('tasks', TaskController::class)->only(['store', 'update', 'destroy']);
 
-Route::resource('projects', ProjectController::class);
+Route::resource('projects', ProjectController::class)->only(['store']);
