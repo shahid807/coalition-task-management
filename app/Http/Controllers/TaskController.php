@@ -40,14 +40,14 @@ class TaskController extends Controller
         abort(404);
     }
 
-    public function update(Request $request, Task $task)
+    public function update(Request $request, Task $task) : RedirectResponse
     {
         $task->update($request->only(['project_id', 'title', 'priority']));
 
         return redirect()->back()->with('success', 'Task updated successfully.');
     }
 
-    public function destroy(Task $task)
+    public function destroy(Task $task) : RedirectResponse
     {
         $task->delete();
 

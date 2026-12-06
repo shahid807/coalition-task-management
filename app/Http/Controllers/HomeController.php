@@ -7,7 +7,7 @@ use App\Models\Task;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index() : \Illuminate\View\View
     {
         $projects = Project::get(['id', 'name', 'description']);
 

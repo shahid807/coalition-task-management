@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ProjectStoreRequest;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 
 class ProjectController extends Controller
 {
@@ -18,7 +19,7 @@ class ProjectController extends Controller
         abort(404);
     }
 
-    public function store(ProjectStoreRequest $request)
+    public function store(ProjectStoreRequest $request) : RedirectResponse
     {
         $validated = $request->validated();
 
